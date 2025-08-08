@@ -5,9 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import com.bayzdelivery.repositories.PersonRepository;
-import com.bayzdelivery.model.Person;
+import com.bayzdelivery.model.entity.Person;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -23,8 +22,8 @@ public class PersonServiceImpl implements PersonService {
         return personList;
     }
 
-    public Person save(Person p) {
-        return personRepository.save(p);
+    public Person save(Person person) {
+        return personRepository.save(person);
     }
 
     @Override

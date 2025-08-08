@@ -1,4 +1,4 @@
-package com.bayzdelivery.model;
+package com.bayzdelivery.model.enums;
 
 public enum Role {
     CUSTOMER,

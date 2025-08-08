@@ -1,61 +1,65 @@
-package com.bayzdelivery.model;
-
-import java.io.Serializable;
-import java.time.Instant;
+package com.bayzdelivery.model.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.*;
+
+import java.io.Serializable;
+import java.time.Instant;
 
 @Entity
 @Table(name = "delivery")
 @Getter
 @Setter
+@RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 @Builder
 public class Delivery implements Serializable{
+
+    private static final long serialVersionUID = 123765351514001L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotNull
-    @Column(name = "start_time")
+    @Column(name = "start_time", nullable = false)
     private Instant startTime;
 
-    @NotNull
     @Column(name = "end_time")
     private Instant endTime;
 
+    @PositiveOrZero
     @Column(name = "distance")
-    private Long distance;
+    private Double distance;
 
+    @PositiveOrZero
     @Column(name = "price")
-    private Long price;
+    private Double price;
 
     @Column(name = "commission")
-    private Long commission;
+    private Double commission;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "delivery_man_id", referencedColumnName = "id")
-    Person deliveryMan;
+    private Person deliveryMan;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "customer_id", referencedColumnName = "id")
-    Person customer;
+    private Person customer;
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((distance == null) ? 0 : distance.hashCode());
-        result = prime * result + ((deliveryMan == null) ? 0 : deliveryMan.hashCode());
-        result = prime * result + ((endTime == null) ? 0 : endTime.hashCode());
-        result = prime * result + ((id == null) ? 0 : id.hashCode());
-        result = prime * result + ((customer == null) ? 0 : customer.hashCode());
-        result = prime * result + ((startTime == null) ? 0 : startTime.hashCode());
-        return result;
+          final int prime = 31;
+          int result = 1;
+          result = prime * result + ((distance == null) ? 0 : distance.hashCode());
+          result = prime * result + ((deliveryMan == null) ? 0 : deliveryMan.hashCode());
+          result = prime * result + ((endTime == null) ? 0 : endTime.hashCode());
+          result = prime * result + ((id == null) ? 0 : id.hashCode());
+          result = prime * result + ((customer == null) ? 0 : customer.hashCode());
+          result = prime * result + ((startTime == null) ? 0 : startTime.hashCode());
+          return result;
     }
 
     @Override

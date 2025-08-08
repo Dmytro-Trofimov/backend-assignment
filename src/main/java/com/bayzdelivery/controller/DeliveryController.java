@@ -1,6 +1,10 @@
 package com.bayzdelivery.controller;
 
-import com.bayzdelivery.model.Delivery;
+import com.bayzdelivery.mapper.DeliveryMapper;
+import com.bayzdelivery.model.dto.request.DeliveryCreateRequest;
+import com.bayzdelivery.model.dto.response.DeliveryResponse;
+import com.bayzdelivery.model.entity.Delivery;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,17 +16,18 @@ import com.bayzdelivery.service.DeliveryService;
 public class DeliveryController {
 
     private final DeliveryService deliveryService;
+    private final DeliveryMapper deliveryMapper;
 
     @PostMapping
-    public ResponseEntity<Delivery> createNewDelivery(@RequestBody Delivery delivery) {
-        return ResponseEntity.ok(deliveryService.save(delivery));
+    public ResponseEntity<DeliveryResponse> createDelivery(
+            @Valid @RequestBody DeliveryCreateRequest delivery) {
+        Delivery entity = deliveryMapper.toEntity(delivery);
+        Delivery saved = deliveryService.save(entity);
+        return ResponseEntity.ok(deliveryMapper.toDeliveryResponse(saved));
     }
 
-    @GetMapping(path = "/{id}")
-    public ResponseEntity<Delivery> getDeliveryById(@PathVariable(name="id",required=true)Long deliveryId){
-        Delivery delivery = deliveryService.findById(deliveryId);
-        if (delivery !=null)
-            return ResponseEntity.ok(delivery);
-        return ResponseEntity.notFound().build();
+    @GetMapping("/{id}")
+    public ResponseEntity<DeliveryResponse> getDelivery(@PathVariable Long id) {
+        return ResponseEntity.ok(deliveryMapper.toDeliveryResponse(deliveryService.findById(id)));
     }
 }

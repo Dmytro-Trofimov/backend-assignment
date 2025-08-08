@@ -2,7 +2,11 @@ package com.bayzdelivery.controller;
 
 import java.util.List;
 
-import com.bayzdelivery.model.Person;
+import com.bayzdelivery.mapper.PersonMapper;
+import com.bayzdelivery.model.dto.request.PersonCreateRequest;
+import com.bayzdelivery.model.dto.response.PersonResponse;
+import com.bayzdelivery.model.entity.Person;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,24 +18,21 @@ import com.bayzdelivery.service.PersonService;
 public class PersonController {
 
     private final PersonService personService;
-
-    @PostMapping
-    public ResponseEntity<Person> register(@RequestBody Person p) {
-        return ResponseEntity.ok(personService.save(p));
-    }
+    private final PersonMapper personMapper;
 
     @GetMapping
     public ResponseEntity<List<Person>> getAllPersons() {
         return ResponseEntity.ok(personService.getAll());
     }
 
-    @GetMapping(path = "/{id}")
-    public ResponseEntity<Person> getPersonById(@PathVariable(name="id", required=true)Long id) {
-        Person person = personService.findById(id);
-        if (person != null) {
-            return ResponseEntity.ok(person);
-        }
-        return ResponseEntity.notFound().build();
+    @PostMapping
+    public ResponseEntity<PersonResponse> createPerson(@Valid @RequestBody PersonCreateRequest request) {
+        return ResponseEntity.ok(personMapper.toPersonResponse(
+                personService.save(personMapper.toEntity(request))));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PersonResponse> getPerson(@PathVariable Long id) {
+        return ResponseEntity.ok(personMapper.toPersonResponse(personService.findById(id)));
+    }
 }

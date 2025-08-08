@@ -2,10 +2,9 @@ package com.bayzdelivery.service;
 
 import java.util.Optional;
 
+import com.bayzdelivery.model.entity.Delivery;
 import com.bayzdelivery.repositories.DeliveryRepository;
-import com.bayzdelivery.model.Delivery;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
