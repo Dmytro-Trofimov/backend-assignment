@@ -6,14 +6,15 @@ import java.util.Optional;
 
 import com.bayzdelivery.repositories.PersonRepository;
 import com.bayzdelivery.model.Person;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class PersonServiceImpl implements PersonService {
 
-    @Autowired
-    PersonRepository personRepository;
+    private final PersonRepository personRepository;
 
     @Override
     public List<Person> getAll() {
