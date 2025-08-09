@@ -56,4 +56,16 @@ public class DeliveryServiceImpl implements DeliveryService {
                 .orElseThrow(() -> new NotFoundException("Delivery not found with id: " + deliveryId));
     }
 
+    @Override
+    public List<TopDeliveryManDTO> getTopDeliveryMen(Instant start, Instant end) {
+        if (start == null || end == null) {
+            throw new BadRequestException("Start and end times are required");
+        }
+        if (!start.isBefore(end)) {
+            throw new BadRequestException("Start time must be before end time");
+        }
+        List<TopDeliveryManDTO> all = deliveryRepository.findTopDeliveryMenBetween(start, end);
+        return all == null ? List.of() : all.stream().limit(3).toList();
+    }
+
 }

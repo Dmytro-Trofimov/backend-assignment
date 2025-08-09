@@ -1,14 +1,18 @@
 package com.bayzdelivery.controller;
 
 import com.bayzdelivery.mapper.DeliveryMapper;
+import com.bayzdelivery.model.dto.TopDeliveryManDTO;
 import com.bayzdelivery.model.dto.request.DeliveryCreateRequest;
 import com.bayzdelivery.model.dto.response.DeliveryResponse;
 import com.bayzdelivery.model.entity.Delivery;
+import com.bayzdelivery.service.DeliveryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.bayzdelivery.service.DeliveryService;
+
+import java.time.Instant;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -29,5 +33,11 @@ public class DeliveryController {
     @GetMapping("/{id}")
     public ResponseEntity<DeliveryResponse> getDelivery(@PathVariable Long id) {
         return ResponseEntity.ok(deliveryMapper.toDeliveryResponse(deliveryService.findById(id)));
+    }
+
+    @GetMapping("/top")
+    public ResponseEntity<List<TopDeliveryManDTO>> getTopDeliveryMen(@RequestParam Instant start,
+                                                                     @RequestParam Instant end) {
+        return ResponseEntity.ok(deliveryService.getTopDeliveryMen(start, end));
     }
 }
